@@ -1,0 +1,49 @@
+[package]
+name = "fastplong"
+kind = "tool"
+version = "0.7.1"
+release = 1
+license = "Apache-2.0"
+main = "src/main.taf"
+
+[repository]
+url = "https://github.com/taffish/fastplong"
+
+[command]
+name = "taf-fastplong"
+
+[runtime]
+pipe = true
+command_mode = true
+
+[container]
+image = "ghcr.io/taffish/fastplong:0.7.1-r1"
+dockerfile = "docker/Dockerfile"
+build_platforms = "linux/amd64,linux/arm64"
+
+[meta]
+domain = "bio"
+categories = ["fastq", "quality-control", "preprocessing"]
+keywords = ["fastplong", "long-reads", "fastq", "qc", "filtering", "trimming", "html-report", "json-report"]
+description = "Preprocess long-read FASTQ files and produce HTML and JSON quality reports, including run summaries."
+
+[upstream]
+name = "fastplong"
+type = "github"
+repo = "OpenGene/fastplong"
+homepage = "https://github.com/OpenGene/fastplong"
+release_url = "https://github.com/OpenGene/fastplong/releases/tag/v0.7.1"
+downloads = "https://codeload.github.com/OpenGene/fastplong/tar.gz/b3b0da05c164959f7dc1762c0901f46975549c97"
+version = "0.7.1"
+license = "MIT"
+citation = "Chen 2023; Chen et al. 2018 (fastp papers cited by the fastplong README)"
+doi = "10.1002/imt2.107; 10.1093/bioinformatics/bty560"
+pmid = "38868435; 30423086"
+watch = "tags"
+strip_prefix = "v"
+
+[smoke]
+backend = "docker"
+timeout = 90
+exist = ["fastplong", "parallel.py", "python", "python3"]
+test = ["python3 /usr/local/share/fastplong/smoke.py cli", "python3 /usr/local/share/fastplong/smoke.py files", "python3 /usr/local/share/fastplong/smoke.py batch"]

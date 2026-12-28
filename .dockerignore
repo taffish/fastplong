@@ -1,0 +1,7 @@
+*
+!docker/
+docker/*
+!docker/Dockerfile
+!docker/smoke.py
+!docker/THIRD-PARTY.txt
+!LICENSE
