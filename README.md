@@ -1,10 +1,39 @@
-# fastplong 0.7.1-r1 for TAFFISH
+# fastplong
 
-Use `taf-fastplong` to read a long-read FASTQ file, process a stream, or create JSON and HTML reports from a run summary. For a directory of files use `taf-fastplong parallel.py`. The image supplies the unmodified programs with their native defaults. Check how arguments reach each program and verify each output, especially for directory runs.
+fastplong preprocesses long reads in FASTQ format and generates HTML and JSON quality reports.
 
-## Start with a copy
+> If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
 
-With TAFFISH 0.13.0 and the matching local image, run `taf install --from .` at the root of your local checkout. If your index lists this version, you can instead run `taf install fastplong 0.7.1-r1`. The versioned command is `taf-fastplong-v0.7.1-r1`. The alias `taf-fastplong` can select a newer installed version. Check it with `--version`.
+**TAFFISH Tool** · `fastplong` · `0.7.1-r1` · [Upstream](https://github.com/OpenGene/fastplong) · [TAFFISH Hub](https://taffish.github.io/en/apps/fastplong/0.7.1-r1/)
+
+**[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
+
+## Installation
+
+New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
+
+Container platforms: `linux/amd64`, `linux/arm64`.
+
+```sh
+taf update
+taf install fastplong 0.7.1-r1
+```
+
+## Quick Start
+
+Place the long-read FASTQ file `demo.fq` in a fresh writable directory with room for the filtered reads and both reports.
+
+```sh
+taf-fastplong-v0.7.1-r1 -i demo.fq -o out.fq --dont_overwrite
+```
+
+Inspect `out.fq` and open `fastplong.html`. Verify that `fastplong.json` is new and parses correctly, even if the command returns 0.
+
+## Usage
+
+### Start with a copy
+
+With TAFFISH 0.13.0 and the matching local image, run `taf install --from .` at the root of your local checkout. To install the indexed release instead, run `taf install fastplong 0.7.1-r1`. The versioned command is `taf-fastplong-v0.7.1-r1`. The alias `taf-fastplong` can select a newer installed version. Check it with `--version`.
 
 Work on disposable copies in a new, writable directory for each example. Keep the originals outside the output directory. Use distinct paths for every input, report, output and redirected stream, including paths reached through links.
 
@@ -33,7 +62,17 @@ In JSON, a summary table alone puts the run statistics at `summary.ont_sequencin
 
 The program also offers sampling, filtering, record selection, trimming, splitting, masking and segmentation. Some selection modes read the input twice. Use a seekable file and check the native help for incompatible options. Optional files such as `--adapter_fasta` are user-supplied. The wrapper has no database installer, remote service, background job or persistent application cache. The tools use the working directory, explicit destinations and ordinary temporary storage.
 
-## Check results before reuse
+### TAFFISH help
+
+```sh
+taf-fastplong-v0.7.1-r1 --help
+```
+
+See [this release on TAFFISH Hub](https://taffish.github.io/en/apps/fastplong/0.7.1-r1/) for the original help and, where available, structured guides, parameters and command previews.
+
+## Inputs and Outputs
+
+### Check results before reuse
 
 **A zero exit code can accompany partial or stale files.** These observations came from isolated tests of the same upstream version and the packaged commands. After a failed check, set the partial files aside and retry from the protected copy in another empty directory.
 
@@ -59,7 +98,19 @@ The script then builds a command for another shell. Those inner quotes offer no 
 
 Reports may contain paths and command arguments. Review them before sharing. Generating the reports worked offline. Opening the HTML may load scripts or styles from OpenGene, Plotly, jsDelivr or cdnjs. Charts may be unavailable offline. Use a viewer appropriate for the trust level of the input and the network policy.
 
-## Runtime and coverage
+## Technical Details
+
+Release: [v0.7.1-r1](https://github.com/taffish/fastplong/tree/v0.7.1-r1) · [Package manifest](https://github.com/taffish/fastplong/blob/4707d596fa7891cadf8bf7a72e1c3913b4488bd9/taffish.toml) · Image: `ghcr.io/taffish/fastplong:0.7.1-r1`
+
+<details>
+<summary>Package overview</summary>
+
+Use `taf-fastplong` to read a long-read FASTQ file, process a stream, or create JSON and HTML reports from a run summary. For a directory of files use `taf-fastplong parallel.py`. The image supplies the unmodified programs with their native defaults. Check how arguments reach each program and verify each output, especially for directory runs.
+
+</details>
+
+<details>
+<summary>Runtime and coverage</summary>
 
 The image is `ghcr.io/taffish/fastplong:0.7.1-r1`. Select the engine with `TAFFISH_CONTAINER_BACKEND=docker`, `podman` or `apptainer`. The current directory is available in the container. For read-only external files, set `TAFFISH_DOCKER_RUN_ARGS` or `TAFFISH_PODMAN_RUN_ARGS` to `--volume=/absolute/folder:/data:ro`, or `TAFFISH_APPTAINER_RUN_ARGS` to `--bind=/absolute/folder:/data:ro`. Read from `/data` and write to the working directory. Ensure the runtime user can read inputs and create outputs.
 
@@ -70,7 +121,15 @@ The image is `ghcr.io/taffish/fastplong:0.7.1-r1`. Select the engine with `TAFFI
 
 Local checks with synthetic inputs matched 19 of 20 initial expectations. The exception was combined trimming: the output contained 30 characters rather than the expected 36. Native and wrapped outputs matched in all five follow-up comparisons, including that case. Scientific performance, production loads, live chart rendering and every optional threshold combination were not separately validated.
 
-## Source and notices
+</details>
+
+## License and Citation
+
+TAFFISH packaging: `Apache-2.0`.
+
+Upstream license information: MIT.
+
+### Source and notices
 
 The [v0.7.1 release](https://github.com/OpenGene/fastplong/releases/tag/v0.7.1) resolves to [b3b0da05c164959f7dc1762c0901f46975549c97](https://github.com/OpenGene/fastplong/tree/b3b0da05c164959f7dc1762c0901f46975549c97). The [Dockerfile](docker/Dockerfile) verifies the source archive and uses the upstream Makefile. Its install target supplies `fastplong`. The image also installs the documented, unmodified `parallel.py` 0.0.1 with execute permission and Debian's Python 3 interpreter for the `python` shebang.
 
@@ -81,3 +140,7 @@ The executable embeds reference data. The [upstream header](https://github.com/O
 Retain Debian package notices under `/usr/share/doc/<package>/copyright` and `/usr/share/common-licenses/`. Check source and notice obligations for the exact package versions before sharing any image. Run `dpkg-query -W -f='${binary:Package} ${source:Package} ${source:Version}\n'` inside the image for the source package list. The [Debian snapshot archive](https://snapshot.debian.org/) can help locate corresponding versions and Debian patches.
 
 The upstream README cites the fastp papers by [Chen (2023)](https://doi.org/10.1002/imt2.107) and [Chen et al. (2018)](https://doi.org/10.1093/bioinformatics/bty560).
+
+### Citing TAFFISH
+
+Han K et al. [TAFFISH: shell-native command-level reproducibility for bioinformatics](https://doi.org/10.1093/bioinformatics/btag825). *Bioinformatics*. 2026;42(12):btag825.
