@@ -8,6 +8,15 @@ fastplong preprocesses long reads in FASTQ format and generates HTML and JSON qu
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
+## What's Included
+
+**fastplong 0.7.1** offers two ways to process long reads. Select the program after the TAFFISH launcher.
+
+- `fastplong` handles a FASTQ file or stream and writes HTML and JSON quality reports. It can also report on a run summary alone.
+- `parallel.py` 0.0.1 processes a directory and builds a combined report. Duplicate filename stems can overwrite results, and a failed child process can go unreported.
+
+Keep input and output paths separate. Overwrite protection does not cover every collision. Check each expected output even after a successful exit. Empty outputs can be invalid zero-byte gzip files. HTML charts may fetch external scripts.
+
 ## Installation
 
 New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
